@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+
+# Model weights (large files, download separately)
+models/
+!models/.gitkeep
+
+# Uploads and logs
+uploads/
+logs/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,30 @@
+services:
+  stt-api:
+    mem_limit: 6g
+    memswap_limit: 8g
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: indic-stt-server:latest
+    container_name: indic-stt-processor
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+      - PYTHONUNBUFFERED=1
+      - OMP_NUM_THREADS=2
+      - MKL_NUM_THREADS=2
+      - OPENBLAS_NUM_THREADS=2
+      - VECLIB_MAXIMUM_THREADS=2
+      - TRANSFORMERS_CACHE=/app/models/hf_cache
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./models:/app/models:cached
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+      - ./audio_files:/audio_files
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
